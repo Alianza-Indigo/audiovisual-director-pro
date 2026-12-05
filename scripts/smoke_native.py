@@ -16,6 +16,15 @@ def run(*args,cwd=None):
 names={'lemo':'lemomo-ai/lemo-opuscar','mg':'Vincentwei1021/mg-styles-15','character':'JohnHeibel/ClaudeAnimationBase','pdoom':'mexicat/pdoom-video','painted':'JohnHeibel/PDoomVideo'}
 work=ROOT/'work'/engine
 shutil.copytree(SOURCE/names[engine],work,ignore=shutil.ignore_patterns('.git','node_modules'),dirs_exist_ok=False)
+if engine in ('character','painted'):
+    # Keep external font requests out of headless CI; use installed font fallbacks.
+    import re
+    html=work/'studio.html'
+    html.write_text(re.sub(r'<link[^>]+href="https://fonts\.googleapis\.com/[^"]+"[^>]*>','',html.read_text()))
+    renderer=work/'render.mjs'
+    code=renderer.read_text()
+    assert "waitUntil: 'networkidle0'" in code
+    renderer.write_text(code.replace("waitUntil: 'networkidle0'","waitUntil: 'domcontentloaded', timeout: 120000").replace("timeout: 60000","timeout: 180000"))
 if engine in ('lemo','mg'):
     run('npm','install','--ignore-scripts','--no-audit','--no-fund',cwd=work)
     page=work/'director-test'
