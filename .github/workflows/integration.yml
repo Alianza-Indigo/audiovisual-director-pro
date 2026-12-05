@@ -1,0 +1,43 @@
+name: Integration audit
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Checkout pinned upstream sources
+        run: |
+          git submodule sync
+          git -c protocol.file.allow=never submodule update --init --depth 1 --jobs 3
+          git submodule status
+      - name: Verify every source
+        run: |
+          python - <<'PY'
+          import json, subprocess, pathlib
+          rows=[]
+          for item in json.loads(pathlib.Path('sources.lock.json').read_text()):
+              root=pathlib.Path(item['path'])
+              def git(*args):
+                  return subprocess.check_output(['git','-C',str(root),*args])
+              actual=git('rev-parse','HEAD').decode().strip()
+              assert actual==item['commit'], (item['repo'],actual)
+              entries=git('ls-tree','-r','-z','HEAD').split(b'\0')
+              blobs=[x for x in entries if b' blob ' in x.split(b'\t',1)[0]]
+              assert len(blobs)==item['files'], (item['repo'],len(blobs))
+              rows.append({'repo':item['repo'],'commit':actual,'files':len(blobs)})
+          pathlib.Path('integration-report.json').write_text(json.dumps(rows,indent=2))
+          print(json.dumps(rows,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integration-report
+          path: integration-report.json
