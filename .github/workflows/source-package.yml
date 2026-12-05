@@ -1,0 +1,26 @@
+name: Source resource packaging
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/source-package.yml'
+      - 'scripts/export_sources.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - run: python scripts/export_sources.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-source-archives
+          path: source-artifacts/*.zip
+          if-no-files-found: error
+          retention-days: 3

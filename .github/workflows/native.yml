@@ -47,8 +47,12 @@ jobs:
           git submodule update --init --depth 1 "sources/$repo"
       - name: Render and validate native engine
         run: python scripts/smoke_native.py ${{ matrix.engine }}
+      - name: Visual contact sheet
+        run: ffmpeg -v error -y -i qa/${{ matrix.engine }}/video.mp4 -vf 'fps=6,scale=480:-2,tile=3x2' -frames:v 1 -q:v 3 qa/${{ matrix.engine }}/contact.jpg
       - uses: actions/upload-artifact@v4
         with:
           name: native-report-${{ matrix.engine }}
-          path: qa/${{ matrix.engine }}/report.json
+          path: |
+            qa/${{ matrix.engine }}/report.json
+            qa/${{ matrix.engine }}/contact.jpg
           if-no-files-found: error
