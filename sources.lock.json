@@ -1,0 +1,56 @@
+[
+  {
+    "repo": "lemomo-ai/lemo-opuscar",
+    "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+    "files": 3950,
+    "path": "sources/lemomo-ai/lemo-opuscar"
+  },
+  {
+    "repo": "Vincentwei1021/mg-styles-15",
+    "commit": "96dbd78980df351f416f2940513c3cb32dfff504",
+    "files": 389,
+    "path": "sources/Vincentwei1021/mg-styles-15"
+  },
+  {
+    "repo": "JohnHeibel/ClaudeAnimationBase",
+    "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+    "files": 18,
+    "path": "sources/JohnHeibel/ClaudeAnimationBase"
+  },
+  {
+    "repo": "joeseesun/opus-video-prompts",
+    "commit": "7977c807781d4ba7c235247b8899a72575a30d00",
+    "files": 20,
+    "path": "sources/joeseesun/opus-video-prompts"
+  },
+  {
+    "repo": "yihui-dev/awesome-opus5-5-videos",
+    "commit": "92aee2f586ac0715cb3cbcb6384834f98a33383d",
+    "files": 707,
+    "path": "sources/yihui-dev/awesome-opus5-5-videos"
+  },
+  {
+    "repo": "athemeroy/awesome-claude-5-5-videos",
+    "commit": "cf970396622ebe3e0338f5db5678c0614fc99a76",
+    "files": 336,
+    "path": "sources/athemeroy/awesome-claude-5-5-videos"
+  },
+  {
+    "repo": "mexicat/pdoom-video",
+    "commit": "fa164b74fd0b26a99375715b619c55b4a0fb3d05",
+    "files": 154,
+    "path": "sources/mexicat/pdoom-video"
+  },
+  {
+    "repo": "JohnHeibel/PDoomVideo",
+    "commit": "fa546a38092e75f2b079e6a86d6abc54dd525d17",
+    "files": 26,
+    "path": "sources/JohnHeibel/PDoomVideo"
+  },
+  {
+    "repo": "VisualxIntelligence/motion-tools-and-skills",
+    "commit": "e26528da4d284965c3033740e5d544ac8e61ea1b",
+    "files": 6362,
+    "path": "sources/VisualxIntelligence/motion-tools-and-skills"
+  }
+]
